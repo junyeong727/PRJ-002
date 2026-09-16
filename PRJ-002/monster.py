@@ -67,6 +67,19 @@ class Monster:
             "def": self.def_,
             "spd": self.spd
         }
+    
+    def drop_equipment(self):
+        """장비 드롭 (확률 기반)"""
+        from config import EQUIPMENT
+        
+        # 드롭율: normal 25%, elite 40%, boss 60%
+        drop_rate = {"normal": 0.25, "elite": 0.40, "boss": 0.60}
+        current_rate = drop_rate.get(self.monster_type, 0.25)
+        
+        if random.random() < current_rate:
+            equipment_list = list(EQUIPMENT.keys())
+            return random.choice(equipment_list)
+        return None
 
 
 class MonsterSpawner:

@@ -40,6 +40,18 @@ class Player:
         self.team = []  # 아군 수집 (Monster 객체)
         self.gold = 0
         
+        # 장비 시스템
+        self.equipment = {}  # 장착 중인 장비
+        self.inventory_items = []  # 보유 중인 장비 아이템
+        self.equipment_bonuses = {
+            "hp": 0,
+            "mp": 0,
+            "atk": 0,
+            "spell_atk": 0,
+            "def": 0,
+            "spd": 0
+        }
+        
         # 초기 포션 3개 추가
         for _ in range(3):
             self.items.append(Item("생명의 물약", "hp_potion", 30))
@@ -154,6 +166,70 @@ class Player:
             "team_size": len(self.team),
             "items": len(self.items)
         }
+    
+    def equip_item(self, equipment_name):
+        """장비 장착"""
+        if equipment_name in self.inventory_items:
+            # 기존 장비 해제
+            if equipment_name in self.equipment:
+                self._remove_equipment_bonus(equipment_name)
+            
+            self._apply_equipment_bonus(equipment_name)
+            self.equipment[equipment_name] = True
+            self.inventory_items.remove(equipment_name)
+            self._recalculate_stats()
+            return True
+        return False
+    
+    def unequip_item(self, equipment_name):
+        """장비 해제"""
+        if equipment_name in self.equipment:
+            self._remove_equipment_bonus(equipment_name)
+            self.equipment.pop(equipment_name)
+            self.inventory_items.append(equipment_name)
+            self._recalculate_stats()
+            return True
+        return False
+    
+    def _apply_equipment_bonus(self, equipment_name):
+        """장비 능력치 적용"""
+        from config import EQUIPMENT
+        if equipment_name in EQUIPMENT:
+            equipment = EQUIPMENT[equipment_name]
+            for stat, bonus in equipment.items():
+                if stat != "price" and stat in self.equipment_bonuses:
+                    self.equipment_bonuses[stat] += bonus
+    
+    def _remove_equipment_bonus(self, equipment_name):
+        """장비 능력치 제거"""
+        from config import EQUIPMENT
+        if equipment_name in EQUIPMENT:
+            equipment = EQUIPMENT[equipment_name]
+            for stat, bonus in equipment.items():
+                if stat != "price" and stat in self.equipment_bonuses:
+                    self.equipment_bonuses[stat] -= bonus
+    
+    def _recalculate_stats(self):
+        """능력치 재계산"""
+        # 기본 스탯으로 초기화
+        stats = self.job.get_stats(self.level)
+        self.max_hp = stats["hp"] + self.equipment_bonuses["hp"]
+        self.max_mp = stats["mp"] + self.equipment_bonuses["mp"]
+        self.atk = stats["atk"] + self.equipment_bonuses["atk"]
+        self.spell_atk = stats["spell_atk"] + self.equipment_bonuses["spell_atk"]
+        self.def_ = stats["def"] + self.equipment_bonuses["def"]
+        self.spd = stats["spd"] + self.equipment_bonuses["spd"]
+        
+        # 공격력 범위 업데이트
+        self.atk_min = max(1, self.atk - 3)
+        self.atk_max = self.atk + 3
+        
+        # 현재 HP/MP가 최대값을 초과하면 조정
+        if self.hp > self.max_hp:
+            self.hp = self.max_hp
+        if self.mp > self.max_mp:
+            self.mp = self.max_mp
+
 
 
 class Item:

@@ -1,0 +1,34 @@
+# UTF-8
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    mask=0x3f,
+    mask2=0x3f,
+    numericVersion=(1, 0, 0, 0),
+    productVersion=(1, 0, 0, 0),
+    isDebug=False,
+    isPrerelease=False,
+    isPrivateBuild=False,
+    isSpecialBuild=False,
+    privateBuild=None,
+    specialBuild=None,
+    fileOS=0x4,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [StringTable(
+        u'040904B0',
+        [StringStruct(u'CompanyName', u''),
+         StringStruct(u'FileDescription', u'Village Explorer Game'),
+         StringStruct(u'FileVersion', u'1.0.0.0'),
+         StringStruct(u'InternalName', u'마을탐험게임'),
+         StringStruct(u'LegalCopyright', u''),
+         StringStruct(u'OriginalFilename', u'main.exe'),
+         StringStruct(u'ProductName', u'Village Explorer Game'),
+         StringStruct(u'ProductVersion', u'1.0.0.0')])
+      ]), 
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)

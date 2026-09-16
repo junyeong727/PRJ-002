@@ -1,0 +1,9 @@
+{
+    "name": "multi-lang-workspace",
+    "version": "1.0.0",
+    "scripts": {
+        "start": "node index.js",
+        "test": "echo \"No tests configured\" && exit 0",
+        "lint": "eslint . --ext .js"
+    }
+}
